@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ganesh K – Resume</title>
+<meta name="author" content="Ganesh K">
+<style>
+  @page { size: A4; margin: 11mm 14mm 10mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: Charter, 'Bitstream Charter', Georgia, serif;
+    font-size: 9.6pt;
+    line-height: 1.32;
+    color: #1b1f24;
+  }
+  a { color: inherit; text-decoration: none; }
+  header { text-align: center; margin-bottom: 7pt; }
+  h1 {
+    margin: 0;
+    font-size: 23pt;
+    letter-spacing: 0.04em;
+    color: #0f2740;
+    font-weight: 700;
+  }
+  .title { font-weight: 700; font-size: 10.6pt; margin-top: 1pt; }
+  .contact { font-size: 9.2pt; margin-top: 2pt; color: #333; }
+  .contact span + span::before { content: '  |  '; color: #8a96a3; white-space: pre; }
+  h2 {
+    font-size: 11.4pt;
+    color: #0f2740;
+    margin: 7.5pt 0 3.5pt;
+    padding-bottom: 1.5pt;
+    border-bottom: 0.8pt solid #b9c3cf;
+    font-weight: 700;
+  }
+  p { margin: 0; }
+  .row { display: flex; justify-content: space-between; gap: 12pt; }
+  .entry { margin-bottom: 5pt; break-inside: avoid; }
+  .entry .row:first-child { font-weight: 700; }
+  .sub { font-style: italic; color: #2a4a6b; }
+  .when { white-space: nowrap; }
+  ul { margin: 2pt 0 0; padding-left: 13pt; }
+  li { margin: 0 0 1.6pt; }
+  li::marker { color: #4b6582; }
+  b { font-weight: 700; }
+  .skills p { margin-bottom: 1.6pt; }
+  .proj { margin-bottom: 3.6pt; break-inside: avoid; }
+  .tight li { margin-bottom: 1.2pt; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>GANESH K</h1>
+  <div class="title">Data Scientist &amp; Generative AI Engineer · RAG, Multi-Agent Systems, Document AI</div>
+  <div class="contact">
+    <span>Chennai, India</span><span>+91-8610497310</span><span><a href="mailto:ganeshkrishnadoss@gmail.com">ganeshkrishnadoss@gmail.com</a></span>
+  </div>
+  <div class="contact">
+    <span><a href="https://www.linkedin.com/in/ganeshkrishnadoss">linkedin.com/in/ganeshkrishnadoss</a></span><span><a href="https://github.com/GaneshK">github.com/GaneshK</a></span><span><a href="https://ganeshkportfolio.vercel.app">ganeshkportfolio.vercel.app</a></span>
+  </div>
+</header>
+
+<h2>Summary</h2>
+<p>Generative AI engineer who builds production systems that read hard documents: SEC filings, contracts, tenders and scanned forms. At Indium Software I build an enterprise AI Investment Analyst (LangGraph multi-agent system, 5 custom MCP servers, filing-aware RAG with answer verification) and Lakehouse-native pipelines on Azure Databricks. Claude Certified Architect, Databricks Certified Generative AI Engineer, and published IEEE researcher.</p>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+  <p><b>Generative AI:</b> LangGraph, LangChain, multi-agent systems, Model Context Protocol (MCP, FastMCP), RAG, GraphRAG, hybrid retrieval and re-ranking, LLM evaluation, OpenAI, Anthropic Claude, Gemini, Ollama</p>
+  <p><b>Document AI:</b> Tesseract, PaddleOCR, docTR, RapidOCR, PyMuPDF, OpenCV, table and checkbox extraction, vision LLMs</p>
+  <p><b>Lakehouse &amp; MLOps:</b> Azure Databricks, Delta Lake, Unity Catalog, PySpark, Medallion architecture, Databricks Vector Search, MLflow, Mosaic AI</p>
+  <p><b>Machine Learning:</b> PyTorch, TensorFlow, scikit-learn, Transformers, YOLO, feature engineering</p>
+  <p><b>Backend &amp; Data:</b> Python, SQL, C++, Java, JavaScript, TypeScript, FastAPI, Flask, REST, Server-Sent Events, PostgreSQL, Qdrant, Redis, MongoDB, MySQL</p>
+  <p><b>Cloud &amp; DevOps:</b> AWS (EC2, ECS, ECR, IAM), Azure OpenAI, Docker, Docker Compose, GitHub Actions CI/CD, pytest</p>
+</div>
+
+<h2>Experience</h2>
+
+<div class="entry">
+  <div class="row"><span>Indium Software</span><span class="when">Aug 2025 – Present</span></div>
+  <div class="row sub"><span>Junior Data Scientist</span><span>Chennai, India</span></div>
+  <ul>
+    <li>Engineered an enterprise <b>AI Investment Analyst</b> platform (FastAPI, LangGraph, Qdrant, PostgreSQL, Redis/Arq workers, React): about 53k lines of Python covered by <b>594 automated tests</b> in CI, sized for <b>~50 active users</b> per 8 vCPU server.</li>
+    <li>Built filing-aware <b>RAG over SEC 10-K, 10-Q, 8-K and Form 4</b> filings: hybrid dense + BM25 retrieval in Qdrant with re-ranking, fiscal-calendar-aware period routing, and a verification step that checks every figure in an answer against its cited source page.</li>
+    <li>Architected the quant research layer as a <b>LangGraph supervisor routing to 9 specialist agents</b>, backed by <b>5 custom MCP servers</b> for Yahoo Finance market data, technical indicators, options analytics, web research and read-only Postgres queries.</li>
+    <li>Built <b>automated equity-research reports</b> that score a company across several dimensions, fact-check each section against its filings, and report missing evidence rather than guess; reports re-run on a schedule or when a new filing lands.</li>
+    <li>Delivered a review-first document pipeline (local OCR, finance arithmetic checks, human approval before indexing) with connectors for SharePoint, Google Drive, S3 and Confluence.</li>
+    <li>Developed <b>GraphRAG</b> proofs of concept combining knowledge-graph ontologies with dense retrieval for multi-hop questions over heterogeneous corporate documents.</li>
+    <li>Built PySpark pipelines on <b>Azure Databricks</b> landing market data in Bronze/Silver/Gold Delta tables, with Databricks Vector Search for hybrid retrieval, Unity Catalog for governance and lineage, and MLflow for prompt and evaluation tracking.</li>
+    <li>Presented architecture walkthroughs and live demos to <b>US enterprise clients</b>, and built reusable GenAI accelerators adopted across engineering teams.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span>Pi One Technologies</span><span class="when">Jun 2025 – Aug 2025</span></div>
+  <div class="row sub"><span>Software Engineer Intern</span><span>Chennai, India</span></div>
+  <ul class="tight">
+    <li>Built Angular interfaces and Flask REST APIs for a real-time <b>Catastrophic Alert Tool</b>, triggering SSML text-to-speech emergency audio broadcasts.</li>
+    <li>Modelled incident thresholds, notification rules and high-frequency dispatch audit logs in PostgreSQL.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span>Zoho Corporation</span><span class="when">Feb 2025 – Apr 2025</span></div>
+  <div class="row sub"><span>AI Engineer Intern, Zoho CRM</span><span>Chennai, India</span></div>
+  <ul class="tight">
+    <li>Built a resume extraction and summarisation engine for Zoho CRM with LangChain and Groq-hosted open-weights LLMs, cutting parsing turnaround.</li>
+    <li>Built the OCR layer (OpenCV binarisation, PyTesseract) for multi-column, low-resolution resumes, plus Qwen and DeepL translation that preserves document structure across scripts.</li>
+  </ul>
+</div>
+
+<div class="entry">
+  <div class="row"><span>Zoho Corporation</span><span class="when">May 2023 – Jun 2023</span></div>
+  <div class="row sub"><span>Web Developer Intern, Zoho Projects</span><span>Chennai, India</span></div>
+  <ul class="tight">
+    <li>Built UI components and responsive dashboards in React and Tailwind CSS; fixed regressions and shipped production code in agile sprints.</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+
+<div class="proj">
+  <p><b>Pagewise: Document Extraction Platform</b> <span class="sub">(FastAPI, PyMuPDF, OpenCV, Tesseract/PaddleOCR/docTR, vision LLMs, React)</span></p>
+  <ul class="tight">
+    <li>Turns any PDF (digital, scanned or handwritten) into JSON fields, tables and checkboxes, each value located on its page. Code reads digital pages; scans go to local OCR first, and only doubtful regions are sent to two vision models that must agree, with disagreements routed to a keyboard-driven review queue.</li>
+    <li>Read <b>2,200 table cells from a 68-page 10-Q with zero model calls</b>; <b>98% exact with 0 silent errors</b> on a 50-field prior-authorisation form; 348 offline tests and an evaluation harness for clean, noisy and fax-quality scans.</li>
+  </ul>
+</div>
+
+<div class="proj">
+  <p><b>ContractIQ: Contract Intelligence Platform</b> <span class="sub">(SSE, knowledge graphs, LLM Q&amp;A)</span></p>
+  <ul class="tight">
+    <li>SSE-streamed contract analysis into a knowledge graph with clause lineage and natural-language Q&amp;A, plus a Synthetic Data Studio that generates, validates and versions test contracts directly into graph storage.</li>
+  </ul>
+</div>
+
+<div class="proj">
+  <p><b>Databricks Lakehouse Financial Q&amp;A Engine</b> <span class="sub">(Delta Lake, Unity Catalog, Vector Search, MLflow)</span></p>
+  <ul class="tight">
+    <li>End-to-end governed RAG on Azure Databricks: Delta Lake for documents, Unity Catalog for access control, Vector Search for hybrid retrieval, and MLflow for evaluation and hyperparameter tracking.</li>
+  </ul>
+</div>
+
+<div class="proj">
+  <p><b>Tender Automation Platform for MSMEs</b> <span class="sub">(LangGraph, GPT-4o, FastAPI, pgvector)</span></p>
+  <ul class="tight">
+    <li>Multi-agent backend that scrapes government portals, parses complex tender PDFs and drafts compliance checklists and proposals.</li>
+  </ul>
+</div>
+
+<h2>Certifications &amp; Honors</h2>
+<ul class="tight">
+  <li><b>Claude Certified Architect</b>: agentic orchestration, tool design, MCP server architecture, production LLM reliability.</li>
+  <li><b>Databricks Certified Generative AI Engineer Associate</b>: Lakehouse AI, Vector Search, Mosaic AI Agent Framework, MLflow evaluation.</li>
+  <li><b>Deep Learning Specialization</b> (Coursera, DeepLearning.AI).</li>
+  <li><b>4th place, global finals</b>: SEATECH International Hackathon, Universiti Teknologi PETRONAS, Malaysia (2023).</li>
+</ul>
+
+<h2>Publications</h2>
+<div class="entry">
+  <div class="row"><span>Deep Learning Based Detection and Classification of Gastrointestinal Diseases</span><span class="when">Oct 2024</span></div>
+  <p><span class="sub">IEEE ICECIE, Pattaya, Thailand.</span> Transfer learning and CNNs on endoscopic images for early-stage GI abnormality classification.</p>
+</div>
+<div class="entry">
+  <div class="row"><span>Distributed Machine Learning Based Intrusion Detection in IoT</span><span class="when">Nov 2024</span></div>
+  <p><span class="sub">IEEE ICPECTS, Chennai.</span> Distributed detection of abnormal packet telemetry across edge IoT devices.</p>
+</div>
+
+<h2>Education</h2>
+<div class="entry">
+  <div class="row"><span>Sri Sairam Engineering College, Chennai</span><span class="when">2021 – 2025</span></div>
+  <p>B.E. Computer Science and Engineering, CGPA 8.59 / 10</p>
+</div>
+<div class="entry">
+  <div class="row"><span>Chinmaya Vidyalaya, Chennai</span><span class="when">2021</span></div>
+  <p>Higher Secondary Certificate, 97.6%</p>
+</div>
+
+<h2>Leadership</h2>
+<ul class="tight">
+  <li><b>Chairman, IEEE ITS Society Student Branch Chapter</b> (2024–25): ran national symposiums, LLM workshops and hackathons for 500+ participants.</li>
+  <li><b>Vice Chairman, IEEE Student Branch</b>: mentored juniors in machine learning, research writing and competitive programming.</li>
+</ul>
+<p style="margin-top:6pt"><b>Languages:</b> English (professional), Tamil (native), Telugu (conversational). <b>Interests:</b> tennis, badminton.</p>
+
+</body>
+</html>
